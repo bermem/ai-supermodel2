@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Supermodel Generator GOD MODE ULTIMATE</title>
+
+<style>
+
+body{
+background:#0c0c0c;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:30px;
+}
+
+h1{
+font-size:34px;
+}
+
+button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+}
+
+.random{background:#ff3c78;color:white}
+.copy{background:#00d3a7;color:white}
+.mode{background:#333;color:white}
+
+textarea{
+width:90%;
+height:320px;
+margin-top:20px;
+padding:15px;
+border-radius:10px;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>👙 AI Bikini Supermodel Generator</h1>
+<p>GOD MODE ULTIMATE</p>
+
+<div>
+
+<button class="mode" onclick="mode='sexy'">🔥 Sexy</button>
+<button class="mode" onclick="mode='luxury'">💎 Luxury</button>
+<button class="mode" onclick="mode='tropical'">🌴 Tropical</button>
+<button class="mode" onclick="mode='cinematic'">🎬 Cinematic</button>
+<button class="mode" onclick="mode='god'">👑 GOD Mode</button>
+
+</div>
+
+<br>
+
+<button class="random" onclick="generate()">🎲 Random Prompt</button>
+<button class="copy" onclick="copy()">📋 Copy</button>
+
+<br>
+
+<textarea id="prompt"></textarea>
+
+<script>
+
+let mode="god"
+
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+
+const races=[
+"Thai","Japanese","Korean","Brazilian","Italian","French",
+"Greek","Spanish","Russian","Polish","Turkish","Scandinavian",
+"Latina","Mixed Thai-European","Middle Eastern","African supermodel",
+"Australian beach model","Caribbean beauty","Filipina","Vietnamese",
+"Indonesian","Indian","Persian","Ukrainian","Czech model",
+"Argentinian","Portuguese","Colombian","Swedish","Norwegian"
+]
+
+const bikinis=[
+"luxury metallic gold bikini",
+"designer black string bikini",
+"minimal white pearl bikini",
+"emerald satin bikini",
+"crystal red velvet bikini",
+"floral tropical bikini",
+"silver chain bikini",
+"neon sporty bikini",
+"lace overlay bikini",
+"resort couture bikini",
+"satin high-fashion bikini",
+"sheer mesh designer bikini",
+"diamond accent bikini",
+"luxury beach club bikini"
+]
+
+const locations=[
+"Maldives crystal lagoon",
+"Bora Bora paradise beach",
+"Santorini cliffside beach",
+"Bondi Beach Australia",
+"Waikiki Beach Hawaii",
+"Phuket luxury beach",
+"Seychelles white sand beach",
+"Tulum Caribbean coast",
+"Miami South Beach",
+"Amalfi Coast Italy",
+"Ibiza beach club",
+"Dubai Palm Jumeirah",
+"Capri luxury beach",
+"Bali tropical coast",
+"Infinity pool Marina Bay Sands",
+"Dubai luxury rooftop pool",
+"Maldives overwater villa pool",
+"Monaco yacht marina pool"
+]
+
+const poses=[
+"walking confidently along shoreline",
+"turning with seductive over-shoulder glance",
+"slow runway style walk through shallow water",
+"playfully spinning on sand",
+"adjusting sunglasses elegantly",
+"brushing hair while walking",
+"standing at water edge with confident pose",
+"walking through splashing waves",
+"posing like a high-fashion runway model",
+"leaning gracefully near infinity pool edge"
+]
+
+const lighting=[
+"golden hour sunset glow",
+"bright tropical sunlight",
+"cinematic sunset rim light",
+"soft sunrise light",
+"dramatic warm sunset lighting",
+"luxury resort evening lighting",
+"blue hour twilight glow"
+]
+
+const cameras=[
+"cinematic tracking shot",
+"drone aerial reveal shot",
+"low-angle empowering fashion shot",
+"steadycam fashion editorial shot",
+"close-up to wide cinematic pullback",
+"dynamic handheld cinematic movement"
+]
+
+const quality=[
+"ultra realistic",
+"hyper detailed skin texture",
+"8K HDR resolution",
+"masterpiece quality",
+"professional fashion editorial",
+"Vogue magazine photoshoot style",
+"luxury swimsuit campaign aesthetic",
+"cinematic film color grading",
+"shot on ARRI Alexa",
+"shot on RED cinema camera"
+]
+
+function generate(){
+
+let extra=""
+
+if(mode=="sexy") extra="sensual glamorous atmosphere, seductive confident energy,"
+if(mode=="luxury") extra="ultra luxurious five-star resort atmosphere, high-end fashion editorial,"
+if(mode=="tropical") extra="bright tropical summer paradise vibe,"
+if(mode=="cinematic") extra="epic cinematic storytelling composition,"
+if(mode=="god") extra="ultimate photorealistic AI masterpiece composition, world-class fashion photography,"
+
+
+let prompt=`
+
+A breathtaking ${rand(races)} supermodel with flawless glowing skin and perfect runway model proportions wearing a ${rand(bikinis)}.
+
+She is ${rand(poses)} at ${rand(locations)}.
+
+Environment features pristine sand, turquoise water reflections, tropical paradise atmosphere, palm trees gently swaying.
+
+Lighting style: ${rand(lighting)}.
+
+Camera: ${rand(cameras)} capturing dynamic motion.
+
+Hair flowing naturally in the ocean breeze, confident posture, elegant hip movement.
+
+${extra}
+
+${rand(quality)}, photorealistic, luxury summer atmosphere.
+
+--ar 9:16 --stylize 850 --quality 2
+`
+
+document.getElementById("prompt").value=prompt
+
+}
+
+function copy(){
+let t=document.getElementById("prompt")
+t.select()
+document.execCommand("copy")
+alert("Prompt Copied")
+}
+
+</script>
+
+</body>
+</html>
